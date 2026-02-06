@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квиз-Аттестация КП</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+const quizData = [
+  // ДИДЖИТАЛ
+  { category: "ДИДЖИТАЛ", question: "Какова суточная посещаемость сайта kp.ru?", correctAnswer: "2,0 млн уников", wrongAnswers: ["1,2 млн уников", "5,5 млн уников", "800 тыс уников", "4,1 млн уников"] },
+  { category: "ДИДЖИТАЛ", question: "Аудитория сайта kp.ru — основные показатели?", correctAnswer: "2,0 млн уников/сутки, 42,5 млн уников/месяц, 103,3 млн просмотров/месяц", wrongAnswers: ["1,5 млн уников/сутки, 30 млн уников/месяц, 80 млн просмотров/месяц", "4,2 млн уников/сутки, 85 млн уников/месяц, 200 млн просмотров/месяц", "2,9 млн уников/сутки, 40 млн уников/месяц, 100 млн просмотров/месяц", "3,5 млн уников/сутки, 70 млн уников/месяц, 180 млн просмотров/месяц"] },
+  { category: "ДИДЖИТАЛ", question: "Основные источники трафика сайта kp.ru?", correctAnswer: "Поисковый 67%, новостной 19%, прямые 11%, соц. сети и др.", wrongAnswers: ["Поисковый 40%, прямые 35%, соц. сети 20%, новостной 5%", "Прямые 50%, поисковый 30%, соц. сети 15%, новостной 5%", "Соц. сети 45%, поисковый 30%, прямые 20%, новостной 5%", "Новостной 40%, поисковый 35%, прямые 15%, соц. сети 10%"] },
+  { category: "ДИДЖИТАЛ", question: "Тематические проекты сайта kp.ru?", correctAnswer: "Финансы, Дом, Спорт, Отдых в России, Афиша, Образование, Семья, Женские секреты, Доктор, Сериалы, Выбор экспертов и др.", wrongAnswers: ["Новости, Политика, Экономика, Культура, Спорт", "Авто, Недвижимость, Работа, Знакомства, Гороскопы", "Бизнес, Инвестиции, Криптовалюта, Стартапы, IT", "Мода, Красота, Кулинария, Путешествия, Шопинг"] },
+  { category: "ДИДЖИТАЛ", question: "Основные продукты на сайте kp.ru (формат и анонсирование)?", correctAnswer: "Текстовая реклама: статья с анонсом на главной, с гарантией просмотров и без. Баннерная реклама, средний CPM 500 руб.", wrongAnswers: ["Только баннерная реклама с CPM 1000 руб.", "Видеореклама и нативные интеграции, CPM 800 руб.", "Только статьи без анонсов, фиксированная цена за размещение", "Контекстная реклама и ретаргетинг, CPC 50 руб."] },
+  { category: "ДИДЖИТАЛ", question: "Какой средний CPM баннерной рекламы на сайте kp.ru?", correctAnswer: "500 рублей", wrongAnswers: ["250 рублей", "1000 рублей", "750 рублей", "150 рублей"] },
+  { category: "ДИДЖИТАЛ", question: "Какая соцсеть КП имеет больше всего подписчиков?", correctAnswer: "Дзен — 2.3 млн", wrongAnswers: ["ВКонтакте — 2.3 млн", "Телеграм — 2.3 млн", "Одноклассники — 2.3 млн", "TikTok — 2.3 млн"] },
+  { category: "ДИДЖИТАЛ", question: "В какой соцсети КП самый большой органический охват на публикацию?", correctAnswer: "Телеграм (40 000+)", wrongAnswers: ["ВКонтакте (40 000+)", "Дзен (40 000+)", "Одноклассники (40 000+)", "Viber (40 000+)"] },
+  { category: "ДИДЖИТАЛ", question: "Сколько всего подписчиков в соцсетях КП?", correctAnswer: "Более 8 млн", wrongAnswers: ["Более 3 млн", "Более 15 млн", "Более 5 млн", "Более 12 млн"] },
+  { category: "ДИДЖИТАЛ", question: "Что НЕ является обязательным требованием к маркировке интернет-рекламы?", correctAnswer: "Указание стоимости размещения", wrongAnswers: ["Слово «Реклама»", "Информация о рекламодателе", "Токен от ОРД", "Ссылка на сайт рекламодателя"] },
+  { category: "ДИДЖИТАЛ", question: "Как должна выглядеть правильная маркировка ОРД?", correctAnswer: "Реклама. ООО «Рекламодатель». ИНН 7804615840. erid: LjN8KSBPZ", wrongAnswers: ["Рекламный материал. ООО «Рекламодатель»", "Реклама. erid: LjN8KSBPZ", "ООО «Рекламодатель». ИНН 7804615840", "Спонсорский контент. Токен: LjN8KSBPZ"] },
+  { category: "ДИДЖИТАЛ", question: "На какой email отправлять заявки на бронирование баннеров ADFOX?", correctAnswer: "vipusk@phkp.ru", wrongAnswers: ["markirovka@phkp.ru", "spec@phkp.ru", "rekcontent@phkp.ru", "seopodbor@phkp.ru"] },
+  { category: "ДИДЖИТАЛ", question: "На какой email отправлять заявки на маркировку рекламы через ОРД ОЗОН?", correctAnswer: "markirovka@phkp.ru", wrongAnswers: ["vipusk@phkp.ru", "spec@phkp.ru", "rekcontent@phkp.ru", "seopodbor@phkp.ru"] },
+  { category: "ДИДЖИТАЛ", question: "На какой email отправлять заявки на подбор SEO-статей?", correctAnswer: "seopodbor@phkp.ru", wrongAnswers: ["vipusk@phkp.ru", "markirovka@phkp.ru", "spec@phkp.ru", "rekcontent@phkp.ru"] },
+  { category: "ДИДЖИТАЛ", question: "На какой email отправлять заявки на размещение статей на kp.ru?", correctAnswer: "rekcontent@phkp.ru", wrongAnswers: ["vipusk@phkp.ru", "markirovka@phkp.ru", "spec@phkp.ru", "seopodbor@phkp.ru"] },
+  { category: "ДИДЖИТАЛ", question: "На какой email отправлять заявки на проработку идеи?", correctAnswer: "spec@phkp.ru", wrongAnswers: ["vipusk@phkp.ru", "markirovka@phkp.ru", "rekcontent@phkp.ru", "seopodbor@phkp.ru"] },
+  { category: "ДИДЖИТАЛ", question: "Продукт SEO-вставка — что это такое?", correctAnswer: "Текстово-графический, контентный или экспертный блок, ведущий на сайт заказчика. Контент оптимизирован для сбора поисковой аудитории", wrongAnswers: ["Баннер в поисковой выдаче Яндекса и Google", "Рекламная статья с ключевыми словами для продвижения в топ", "Ссылка в футере сайта для улучшения SEO заказчика", "Контекстная реклама внутри статей на сайте kp.ru"] },
+  { category: "ДИДЖИТАЛ", question: "Сколько знаков допускается в SEO-вставке?", correctAnswer: "1 000 — 1 500 знаков", wrongAnswers: ["500 — 800 знаков", "2 000 — 3 000 знаков", "3 000 — 5 000 знаков", "300 — 500 знаков"] },
+  { category: "ДИДЖИТАЛ", question: "Сколько времени индексируется новая SEO-статья?", correctAnswer: "3-6 месяцев", wrongAnswers: ["1-2 недели", "1-2 месяца", "6-12 месяцев", "2-4 недели"] },
+  { category: "ДИДЖИТАЛ", question: "Какой стандартный срок SEO-интеграции с момента оплаты?", correctAnswer: "14 рабочих дней", wrongAnswers: ["7 рабочих дней", "21 рабочий день", "3 рабочих дня", "30 рабочих дней"] },
+  { category: "ДИДЖИТАЛ", question: "Какая модель оплаты работает в SEO-вставках?", correctAnswer: "По реализованным прочтениям", wrongAnswers: ["Фиксированная оплата", "По показам", "По кликам (CPC)", "По времени размещения"] },
+  { category: "ДИДЖИТАЛ", question: "Чем отличается сайт от сетевого издания?", correctAnswer: "Сетевое издание — это сайт в сети Интернет, который зарегистрирован в качестве СМИ", wrongAnswers: ["Сайт обязательно должен иметь домен .ru, а сетевое издание — .media", "Сетевое издание — это только новостные порталы, а сайт — любой ресурс", "Разницы нет, это синонимы", "Сайт — это коммерческий ресурс, а сетевое издание — некоммерческий"] },
+
+  // РАДИО
+  { category: "РАДИО", question: "Какова суточная аудитория радио КП на Россию?", correctAnswer: "1,8 млн", wrongAnswers: ["800 тыс", "3,2 млн", "500 тыс", "2,5 млн"] },
+  { category: "РАДИО", question: "Какова суточная аудитория радио КП на Москву?", correctAnswer: "302 тыс", wrongAnswers: ["150 тыс", "500 тыс", "750 тыс", "1,1 млн"] },
+  { category: "РАДИО", question: "Какой процент мужчин в ядре аудитории радио КП?", correctAnswer: "55-60%", wrongAnswers: ["40-45%", "70-75%", "30-35%", "50%"] },
+  { category: "РАДИО", question: "Какой возраст ядра аудитории радио КП?", correctAnswer: "50+", wrongAnswers: ["25-34", "35-44", "18-24", "45-54"] },
+  { category: "РАДИО", question: "Где разместить новости на радио? Какой формат дороже?", correctAnswer: "3 варианта: федеральный блок (300%), линейный эфир (100%), спецпрограммы (0%). Дороже — федеральный", wrongAnswers: ["2 варианта: федеральный (200%), линейный (50%)", "3 варианта: утренний (400%), дневной (200%), вечерний (100%)", "4 варианта: прайм (500%), федеральный (300%), линейный (100%), ночной (0%)", "2 варианта: новостной (150%), спецпрограммы (50%)"] },
+  { category: "РАДИО", question: "Какая наценка за размещение новостей в федеральном блоке?", correctAnswer: "300%", wrongAnswers: ["100%", "150%", "200%", "50%"] },
+  { category: "РАДИО", question: "Какая наценка за новости в линейном эфире (11:00-16:00)?", correctAnswer: "100%", wrongAnswers: ["50%", "150%", "200%", "300%"] },
+  { category: "РАДИО", question: "Сколько роликов рекомендуется для 2-недельной рекламной кампании?", correctAnswer: "100 роликов", wrongAnswers: ["50 роликов", "150 роликов", "200 роликов", "30 роликов"] },
+  { category: "РАДИО", question: "После 11 минут интервью должно быть кратно чему?", correctAnswer: "11 минутам", wrongAnswers: ["5 минутам", "10 минутам", "15 минутам", "20 минутам"] },
+  { category: "РАДИО", question: "Каким хронометражем можно разместить интервью на радио?", correctAnswer: "До 11 мин — любой (5, 7, 8 мин). После 11 мин — кратно 11 (11, 22, 33 мин). Востребованы 11 и 22 мин", wrongAnswers: ["Только 5, 10, 15, 20 минут — кратно 5", "Любой хронометраж без ограничений", "Только 10, 20, 30 минут — кратно 10", "Минимум 15 минут, максимум 60 минут"] },
+  { category: "РАДИО", question: "Какой охват у программы 22 минуты (РФ, плавающий график)?", correctAnswer: "150 100 человек", wrongAnswers: ["500 000 человек", "988 400 человек", "50 000 человек", "1 200 000 человек"] },
+  { category: "РАДИО", question: "Какой охват у 11 минипрограмм по 2 минуты (РФ)?", correctAnswer: "988 400 человек", wrongAnswers: ["150 100 человек", "500 000 человек", "250 000 человек", "1 500 000 человек"] },
+  { category: "РАДИО", question: "Равен ли охват 22 мин охвату 11х2 мин?", correctAnswer: "Нет: 22 мин = 150 100, а 11х2 мин = 988 400", wrongAnswers: ["Да, около 500 000", "Нет, 22 мин больше", "Да, хронометраж равен", "Нет, разница 10%"] },
+
+  // ПРИНТ
+  { category: "ПРИНТ", question: "Аудитория одного номера газеты КП?", correctAnswer: "3,6 млн", wrongAnswers: ["1,5 млн", "5,2 млн", "2,1 млн", "4,8 млн"] },
+  { category: "ПРИНТ", question: "В скольких регионах распространяется газета (включая 4 региона Новороссии)?", correctAnswer: "89 регионов", wrongAnswers: ["45 регионов", "65 регионов", "72 региона", "55 регионов"] },
+  { category: "ПРИНТ", question: "Сколько раз можно упомянуть компанию в статье без пометки «реклама»?", correctAnswer: "1-2 раза", wrongAnswers: ["3-5 раз", "Без ограничений", "Ни разу", "5-7 раз"] },
+  { category: "ПРИНТ", question: "Какой тираж бизнес-журналов к ПМЭФ/ВЭФ?", correctAnswer: "5 000 экз", wrongAnswers: ["10 000 экз", "2 000 экз", "15 000 экз", "1 000 экз"] },
+  { category: "ПРИНТ", question: "Какой тираж журнала «Хороший доктор»?", correctAnswer: "10 000 экз", wrongAnswers: ["5 000 экз", "20 000 экз", "3 000 экз", "15 000 экз"] },
+  { category: "ПРИНТ", question: "Как часто выходит «Хороший доктор»?", correctAnswer: "1 раз в квартал", wrongAnswers: ["1 раз в месяц", "2 раза в год", "Еженедельно", "1 раз в 2 месяца"] },
+  { category: "ПРИНТ", question: "На скольких медфорумах распространяется «Хороший доктор» в 2025?", correctAnswer: "Более 70", wrongAnswers: ["Более 30", "Более 100", "Более 50", "Более 20"] },
+  { category: "ПРИНТ", question: "В какой день выходит журнал «Телепрограмма»?", correctAnswer: "По средам", wrongAnswers: ["По понедельникам", "По пятницам", "По четвергам", "По вторникам"] },
+  { category: "ПРИНТ", question: "Сколько дней актуален журнал «Телепрограмма»?", correctAnswer: "1,5 недели", wrongAnswers: ["1 неделя", "2 недели", "3 дня", "1 месяц"] },
+  { category: "ПРИНТ", question: "Какова аудитория «Телепрограммы» на РФ?", correctAnswer: "4 055 700 чел", wrongAnswers: ["2 100 500 чел", "6 300 200 чел", "1 500 800 чел", "3 200 400 чел"] },
+  { category: "ПРИНТ", question: "Сколько полос «Телепрограммы» может быть на мелованной бумаге?", correctAnswer: "8 полос", wrongAnswers: ["4 полосы", "12 полос", "16 полос", "Все полосы"] },
+  { category: "ПРИНТ", question: "Какой процент женщин в аудитории «Телепрограммы»?", correctAnswer: "51%", wrongAnswers: ["65%", "40%", "58%", "73%"] },
+  { category: "ПРИНТ", question: "Какой процент аудитории «Телепрограммы» имеет средний доход и выше?", correctAnswer: "55%", wrongAnswers: ["35%", "70%", "45%", "80%"] },
+  { category: "ПРИНТ", question: "Основные форматы интеграции в журнале «Телепрограмма»?", correctAnswer: "Модульная реклама, спонсорство рубрики, брендирование номера, вкладка, приклейка, суперобложка, обложка + полоса/разворот, спецпроект", wrongAnswers: ["Только модульная реклама и статьи на правах рекламы", "Баннеры, видеореклама, нативные интеграции", "Только обложка и спонсорство рубрик", "Контекстная реклама, ретаргетинг, programmatic"] },
+
+  // SMM
+  { category: "SMM", question: "Что НЕ является инструментом продвижения в SMM?", correctAnswer: "Контекстная реклама", wrongAnswers: ["Таргетированная реклама", "Посев в каналах", "Блогеры", "Публикации в сообществах"] },
+  { category: "SMM", question: "При каком количестве подписчиков соцсеть включается в перечень РКН?", correctAnswer: "Более 10 000", wrongAnswers: ["Более 1 000", "Более 50 000", "Более 5 000", "Более 100 000"] },
+  { category: "SMM", question: "Можно ли опубликовать пост в соцсетях КП только для конкретного региона?", correctAnswer: "Нет, технически невозможно", wrongAnswers: ["Да, во всех соцсетях", "Только в ВКонтакте", "Только в Телеграм", "Да, за дополнительную плату"] },
+  { category: "SMM", question: "Что означает метрика «просмотры» в Телеграм?", correctAnswer: "Сколько уникальных пользователей увидело пост (5 раз увидел = 1 ед.)", wrongAnswers: ["Общее количество показов поста", "Сколько раз пост был переслан", "Количество кликов по посту", "Число подписчиков, прочитавших пост"] },
+  { category: "SMM", question: "Чем отличаются «просмотры» в ВКонтакте от «просмотров» в Телеграм?", correctAnswer: "В ВК: 5 раз увидел = 5 просмотров. В ТГ: 5 раз увидел = 1 просмотр", wrongAnswers: ["Ничем не отличаются", "В ТГ считаются только подписчики", "В ВК не считаются повторные просмотры", "В ВК просмотры = клики"] },
+  { category: "SMM", question: "Где посмотреть количество просмотров поста в Телеграм?", correctAnswer: "«Глазик» под постом", wrongAnswers: ["В настройках канала", "Запросить статистику у админа", "В рекламном кабинете", "Нигде, данные недоступны"] },
+  { category: "SMM", question: "Что такое «охват» в ВКонтакте и Одноклассниках?", correctAnswer: "Количество уникальных пользователей, увидевших пост (5 раз = 1 ед.)", wrongAnswers: ["Общее число показов поста", "Количество подписчиков группы", "Число репостов и лайков", "Количество комментариев"] },
+  { category: "SMM", question: "Что такое «дочитывания» (прочтения) в Дзене?", correctAnswer: "Количество пользователей, дочитавших статью до конца", wrongAnswers: ["Количество открытий статьи", "Число просмотров превью", "Количество лайков на статью", "Время чтения статьи"] },
+  { category: "SMM", question: "Что такое «показы» в Дзене для статьи?", correctAnswer: "Количество пользователей, увидевших превью статьи в ленте", wrongAnswers: ["Дочитывания", "Переходы", "Подписчики", "Репосты"] },
+  { category: "SMM", question: "Что такое CTR?", correctAnswer: "Показатель кликабельности — сколько из увидевших объявление кликнули по нему", wrongAnswers: ["Стоимость клика", "Показы", "Вовлечённость", "Стоимость охвата"] },
+  { category: "SMM", question: "Что такое CPC?", correctAnswer: "Стоимость клика", wrongAnswers: ["Стоимость видео", "Стоимость охвата", "Кликабельность", "Стоимость лида"] },
+  { category: "SMM", question: "Что такое CPV?", correctAnswer: "Стоимость просмотра видео", wrongAnswers: ["Стоимость клика", "Стоимость охвата", "Стоимость лида", "Вовлечённость"] },
+  { category: "SMM", question: "Что такое CPU?", correctAnswer: "Стоимость одного охваченного пользователя", wrongAnswers: ["Стоимость клика", "Стоимость видео", "Стоимость лида", "Процессор"] },
+  { category: "SMM", question: "Что такое CPL?", correctAnswer: "Стоимость лида (заявки) — целевого действия", wrongAnswers: ["Стоимость клика", "Стоимость видео", "Стоимость охвата", "Кликабельность"] },
+  { category: "SMM", question: "Что такое ER/ERR?", correctAnswer: "Вовлечённость (действия/охват)", wrongAnswers: ["Кликабельность", "Стоимость охвата", "Ошибки", "Рейтинг"] },
+  { category: "SMM", question: "Что такое «органический охват»?", correctAnswer: "Уникальные просмотры без дополнительного продвижения и стимуляции", wrongAnswers: ["Охват с помощью таргетированной рекламы", "Просмотры от подписчиков конкурентов", "Охват через блогеров", "Платный охват аудитории"] },
+  { category: "SMM", question: "Можно ли отследить клики по ссылке в посте Телеграм?", correctAnswer: "Нет, данные недоступны", wrongAnswers: ["Да, в статистике канала", "Да, под постом", "Да, через бота аналитики", "Да, в рекламном кабинете"] },
+
+  // СПЕЦПРОЕКТЫ
+  { category: "СПЕЦПРОЕКТЫ", question: "Что главное в спецпроекте?", correctAnswer: "Креативная идея", wrongAnswers: ["Большой бюджет", "Длительность", "Площадки", "Охват"] },
+  { category: "СПЕЦПРОЕКТЫ", question: "Продаёт ли КП индивидуальные SEO-обзоры?", correctAnswer: "Нет, только редакционные", wrongAnswers: ["Да", "Да, от 100 000", "Только крупным", "Да, на год"] },
+  { category: "СПЕЦПРОЕКТЫ", question: "Что является альтернативой индивидуальным SEO-обзорам?", correctAnswer: "Лендинг с SEO", wrongAnswers: ["Баннеры", "Статья в газете", "Радиоролик", "Пост в соцсетях"] },
+  { category: "СПЕЦПРОЕКТЫ", question: "Что КП продаёт по умолчанию в спецпроектах?", correctAnswer: "Просмотры и показы", wrongAnswers: ["Клики", "Лиды", "Охват", "Подписчиков"] },
+
+  // МЕРОПРИЯТИЯ
+  { category: "МЕРОПРИЯТИЯ", question: "Какой формат конференций использует КП?", correctAnswer: "B2B2C", wrongAnswers: ["B2B", "B2C", "C2C", "B2G"] },
+  { category: "МЕРОПРИЯТИЯ", question: "Какие активности входят в понятие «Деловые мероприятия»?", correctAnswer: "Профильные конференции по сектору или для клиента, клубы комьюнити, открытые студии на форумах, открытые студии под клиента", wrongAnswers: ["Только пресс-конференции и брифинги для СМИ", "Корпоративы, тимбилдинги, праздничные мероприятия", "Выставки, ярмарки, промо-акции в торговых центрах", "Вебинары, онлайн-трансляции, подкасты"] },
+  { category: "МЕРОПРИЯТИЯ", question: "Что НЕ является преимуществом присутствия на форумах?", correctAnswer: "Снижение стоимости рекламы", wrongAnswers: ["Имидж эксперта", "Расширение пула клиентов", "Возможность встретить ЛПР", "Получение инсайтов отрасли"] },
+  { category: "МЕРОПРИЯТИЯ", question: "Какие премии организует медиагруппа КП?", correctAnswer: "50 брендов, Маршрут построен, Экопремия, Джентельмен года, 25 фермеров, Edtech, Дом мечты", wrongAnswers: ["Экопремия, Джентельмен, 25 фермеров, Edtech, Событие года", "Джентельмен, 25 фермеров, Edtech, Событие года", "30 брендов, Маршрут, Экопремия", "40 фермеров, Edtech, Событие года"] },
+
+  // ДОПОЛНИТЕЛЬНО
+  { category: "ДОПОЛНИТЕЛЬНО", question: "Входит ли операторская деятельность в работу ДСК?", correctAnswer: "Да", wrongAnswers: ["Нет", "Только госзаказы", "Только крупные", "С 2026"] },
+  { category: "ДОПОЛНИТЕЛЬНО", question: "На каком портале размещается информация о госзакупках?", correctAnswer: "zakupki.gov.ru", wrongAnswers: ["gosuslugi.ru", "nalog.ru", "torgi.gov.ru", "goszakaz.ru"] },
+  { category: "ДОПОЛНИТЕЛЬНО", question: "Какой ФЗ регулирует закупки бюджетных учреждений?", correctAnswer: "44-ФЗ", wrongAnswers: ["223-ФЗ", "94-ФЗ", "115-ФЗ", "152-ФЗ"] },
+  { category: "ДОПОЛНИТЕЛЬНО", question: "Какой ФЗ регулирует закупки предприятий с долей государства ≥50%?", correctAnswer: "223-ФЗ", wrongAnswers: ["44-ФЗ", "94-ФЗ", "115-ФЗ", "152-ФЗ"] },
+];
+
+const categoryColors = {
+  "ДИДЖИТАЛ": { light: "bg-blue-100", border: "border-blue-400", text: "text-blue-800" },
+  "РАДИО": { light: "bg-orange-100", border: "border-orange-400", text: "text-orange-800" },
+  "ПРИНТ": { light: "bg-green-100", border: "border-green-400", text: "text-green-800" },
+  "SMM": { light: "bg-yellow-100", border: "border-yellow-400", text: "text-yellow-800" },
+  "СПЕЦПРОЕКТЫ": { light: "bg-purple-100", border: "border-purple-400", text: "text-purple-800" },
+  "МЕРОПРИЯТИЯ": { light: "bg-pink-100", border: "border-pink-400", text: "text-pink-800" },
+  "ДОПОЛНИТЕЛЬНО": { light: "bg-gray-100", border: "border-gray-400", text: "text-gray-800" },
+};
+
+const categories = ["ВСЕ", ...Object.keys(categoryColors)];
+const shuffleArray = (arr) => { const s = [...arr]; for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; } return s; };
+
+function QuizApp() {
+  const [mode, setMode] = React.useState('menu');
+  const [cat, setCat] = React.useState('ВСЕ');
+  const [idx, setIdx] = React.useState(0);
+  const [ans, setAns] = React.useState(null);
+  const [done, setDone] = React.useState(false);
+  const [score, setScore] = React.useState({ c: 0, w: 0 });
+  const [qs, setQs] = React.useState([]);
+  const [opts, setOpts] = React.useState([]);
+
+  const filtered = cat === 'ВСЕ' ? quizData : quizData.filter(q => q.category === cat);
+  const genOpts = (q) => shuffleArray([q.correctAnswer, ...q.wrongAnswers.slice(0, 4)]);
+
+  const start = () => { const s = shuffleArray(filtered); setQs(s); setIdx(0); setScore({ c: 0, w: 0 }); setAns(null); setDone(false); setOpts(genOpts(s[0])); setMode('quiz'); };
+  const pick = (a) => { if (done) return; setAns(a); setDone(true); a === qs[idx].correctAnswer ? setScore(p => ({ ...p, c: p.c + 1 })) : setScore(p => ({ ...p, w: p.w + 1 })); };
+  const next = () => { if (idx < qs.length - 1) { const n = idx + 1; setIdx(n); setAns(null); setDone(false); setOpts(genOpts(qs[n])); } else setMode('results'); };
+
+  const q = qs[idx], col = q ? categoryColors[q.category] : {};
+
+  if (mode === 'menu') return (
+    <div className="min-h-screen bg-gradient-to-br from-[#0c76e3] via-[#1e40af] to-[#7c3aed] p-4 flex items-center justify-center">
+      <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full">
+        <div className="text-center mb-8">
+          <div className="text-6xl mb-4">📰</div>
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">Квиз-Аттестация</h1>
+          <p className="text-gray-500">Медиагруппа «Комсомольская правда»</p>
+          <p className="text-sm text-gray-400 mt-1">{quizData.length} вопросов</p>
+        </div>
+        <select value={cat} onChange={(e) => setCat(e.target.value)} className="w-full p-3 border-2 rounded-xl mb-4">{categories.map(c => <option key={c} value={c}>{c} {c !== 'ВСЕ' && `(${quizData.filter(q => q.category === c).length})`}</option>)}</select>
+        <div className="grid grid-cols-2 gap-2 mb-6">{Object.entries(categoryColors).map(([c, cl]) => <div key={c} onClick={() => setCat(c)} className={`${cl.light} ${cl.border} border-2 rounded-xl p-2 text-center cursor-pointer hover:scale-105 ${cat === c ? 'ring-2 ring-indigo-500' : ''}`}><span className={`${cl.text} text-xs`}>{c}</span><div className={`${cl.text} text-lg font-bold`}>{quizData.filter(q => q.category === c).length}</div></div>)}</div>
+        <button onClick={start} className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold text-lg">🚀 Начать ({filtered.length})</button>
+      </div>
+    </div>
+  );
+
+  if (mode === 'quiz') return (
+    <div className="min-h-screen bg-gradient-to-br from-[#0c76e3] via-[#1e40af] to-[#7c3aed] p-4">
+      <div className="max-w-2xl mx-auto">
+        <div className="flex justify-between text-white text-sm mb-2"><span className="bg-white/20 px-3 py-1 rounded-full">{idx + 1}/{qs.length}</span><div className="flex gap-2"><span className="bg-green-500/80 px-3 py-1 rounded-full">✓{score.c}</span><span className="bg-red-500/80 px-3 py-1 rounded-full">✗{score.w}</span></div></div>
+        <div className="h-2 bg-white/20 rounded-full mb-4"><div className="h-full bg-green-400 rounded-full" style={{ width: `${((idx + 1) / qs.length) * 100}%` }} /></div>
+        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+          <div className={`${col.light} ${col.border} border-b-4 p-4`}><span className={`${col.text} font-bold text-sm`}>{q?.category}</span></div>
+          <div className="p-6">
+            <h2 className="text-xl font-semibold mb-6">{q?.question}</h2>
+            <div className="space-y-3">{opts.map((o, i) => { const sel = ans === o, cor = o === q?.correctAnswer; let st = "bg-gray-50 border-gray-200 hover:bg-gray-100"; if (done) { if (cor) st = "bg-green-100 border-green-500"; else if (sel) st = "bg-red-100 border-red-500"; else st = "bg-gray-50 opacity-50"; } return <button key={i} onClick={() => pick(o)} disabled={done} className={`w-full p-4 rounded-xl border-2 text-left ${st}`}><div className="flex items-center gap-3"><span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${done && cor ? 'bg-green-500 text-white' : done && sel ? 'bg-red-500 text-white' : 'bg-gray-200'}`}>{done && cor ? '✓' : done && sel ? '✗' : String.fromCharCode(65 + i)}</span><span className="text-sm">{o}</span></div></button>; })}</div>
+            {done && <div className="mt-6"><div className={`p-4 rounded-xl mb-4 ${ans === q?.correctAnswer ? 'bg-green-100 border-green-400' : 'bg-red-100 border-red-400'} border-2`}><span className="text-2xl mr-2">{ans === q?.correctAnswer ? '🎉' : '😔'}</span><span className="font-bold">{ans === q?.correctAnswer ? 'Правильно!' : 'Неправильно!'}</span>{ans !== q?.correctAnswer && <p className="text-sm mt-2">Ответ: <b>{q?.correctAnswer}</b></p>}</div><button onClick={next} className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold">{idx < qs.length - 1 ? 'Далее →' : 'Результаты 🏆'}</button></div>}
+          </div>
+        </div>
+        <button onClick={() => setMode('menu')} className="mt-4 text-white/70 text-sm">← Меню</button>
+      </div>
+    </div>
+  );
+
+  if (mode === 'results') { const pct = Math.round((score.c / qs.length) * 100); return (
+    <div className="min-h-screen bg-gradient-to-br from-[#0c76e3] via-[#1e40af] to-[#7c3aed] p-4 flex items-center justify-center">
+      <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center">
+        <div className="text-7xl mb-4">{pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : pct >= 50 ? '👍' : '💪'}</div>
+        <h1 className="text-3xl font-bold mb-2">{pct >= 90 ? 'Превосходно!' : pct >= 70 ? 'Отлично!' : pct >= 50 ? 'Хорошо!' : 'Попробуйте ещё!'}</h1>
+        <div className="my-8 relative w-40 h-40 mx-auto"><svg className="w-full h-full -rotate-90"><circle cx="80" cy="80" r="70" stroke="#e5e7eb" strokeWidth="12" fill="none" /><circle cx="80" cy="80" r="70" stroke={pct >= 70 ? '#22c55e' : pct >= 50 ? '#eab308' : '#ef4444'} strokeWidth="12" fill="none" strokeDasharray={`${pct * 4.4} 440`} strokeLinecap="round" /></svg><div className="absolute inset-0 flex items-center justify-center text-4xl font-bold">{pct}%</div></div>
+        <div className="flex gap-4 mb-8"><div className="bg-green-100 rounded-2xl p-4 flex-1"><div className="text-3xl font-bold text-green-600">{score.c}</div><div className="text-sm text-green-700">Верно</div></div><div className="bg-red-100 rounded-2xl p-4 flex-1"><div className="text-3xl font-bold text-red-600">{score.w}</div><div className="text-sm text-red-700">Ошибок</div></div></div>
+        <button onClick={start} className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold mb-3">🔄 Ещё раз</button>
+        <button onClick={() => setMode('menu')} className="w-full py-4 bg-gray-100 rounded-xl font-semibold">← Меню</button>
+      </div>
+    </div>
+  ); }
+  return null;
+}
+
+ReactDOM.createRoot(document.getElementById('app')).render(<QuizApp />);
+  </script>
+</body>
+</html>

@@ -8,6 +8,20 @@
   <style>
     * { box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .tetris-cell {
+      width: 20px;
+      height: 20px;
+    }
+    .tetris-board {
+      display: grid;
+      grid-template-columns: repeat(10, 20px);
+      grid-template-rows: repeat(20, 20px);
+      gap: 1px;
+      background: #e5e7eb;
+      padding: 2px;
+      border-radius: 8px;
+      border: 2px solid #d1d5db;
+    }
   </style>
 </head>
 <body>
@@ -36,7 +50,7 @@ const quizData = [
   { category: "ДИДЖИТАЛ", question: "На какой email отправлять заявки на проработку идеи?", correctAnswer: "spec@phkp.ru", wrongAnswers: ["vipusk@phkp.ru", "markirovka@phkp.ru", "rekcontent@phkp.ru", "seopodbor@phkp.ru"] },
   { category: "ДИДЖИТАЛ", question: "Продукт SEO-вставка — что это такое?", correctAnswer: "Текстово-графический, контентный или экспертный блок, ведущий на сайт заказчика. Контент оптимизирован для сбора поисковой аудитории", wrongAnswers: ["Баннер в поисковой выдаче Яндекса и Google", "Рекламная статья с ключевыми словами для продвижения в топ", "Ссылка в футере сайта для улучшения SEO заказчика", "Контекстная реклама внутри статей на сайте kp.ru"] },
   { category: "ДИДЖИТАЛ", question: "Сколько знаков допускается в SEO-вставке?", correctAnswer: "1 000 — 1 500 знаков", wrongAnswers: ["500 — 800 знаков", "2 000 — 3 000 знаков", "3 000 — 5 000 знаков", "300 — 500 знаков"] },
-  { category: "ДИДЖИТАЛ", question: "Сколько времени индексируется новая SEO-статья?", correctAnswer: "3-6 месяцев", wrongAnswers: ["1-2 недели", "1-2 месяца", "6-12 месяцев", "2-4 недели"] },
+  { category: "ДИДЖИТАЛ", question: "Сколько времени индексируется новая SEO-статья?", correctAnswer: "3-6 месяцев", wrongAnswers: ["1-2 недели", "1-2 месяцев", "6-12 месяцев", "2-4 недели"] },
   { category: "ДИДЖИТАЛ", question: "Какой стандартный срок SEO-интеграции с момента оплаты?", correctAnswer: "14 рабочих дней", wrongAnswers: ["7 рабочих дней", "21 рабочий день", "3 рабочих дня", "30 рабочих дней"] },
   { category: "ДИДЖИТАЛ", question: "Какая модель оплаты работает в SEO-вставках?", correctAnswer: "По реализованным прочтениям", wrongAnswers: ["Фиксированная оплата", "По показам", "По кликам (CPC)", "По времени размещения"] },
   { category: "ДИДЖИТАЛ", question: "Чем отличается сайт от сетевого издания?", correctAnswer: "Сетевое издание — это сайт в сети Интернет, который зарегистрирован в качестве СМИ", wrongAnswers: ["Сайт обязательно должен иметь домен .ru, а сетевое издание — .media", "Сетевое издание — это только новостные порталы, а сайт — любой ресурс", "Разницы нет, это синонимы", "Сайт — это коммерческий ресурс, а сетевое издание — некоммерческий"] },
@@ -54,106 +68,553 @@ const quizData = [
   { category: "РАДИО", question: "Каким хронометражем можно разместить интервью на радио?", correctAnswer: "До 11 мин — любой (5, 7, 8 мин). После 11 мин — кратно 11 (11, 22, 33 мин). Востребованы 11 и 22 мин", wrongAnswers: ["Только 5, 10, 15, 20 минут — кратно 5", "Любой хронометраж без ограничений", "Только 10, 20, 30 минут — кратно 10", "Минимум 15 минут, максимум 60 минут"] },
   { category: "РАДИО", question: "Какой охват у программы 22 минуты (РФ, плавающий график)?", correctAnswer: "150 100 человек", wrongAnswers: ["500 000 человек", "988 400 человек", "50 000 человек", "1 200 000 человек"] },
   { category: "РАДИО", question: "Какой охват у 11 минипрограмм по 2 минуты (РФ)?", correctAnswer: "988 400 человек", wrongAnswers: ["150 100 человек", "500 000 человек", "250 000 человек", "1 500 000 человек"] },
-  { category: "РАДИО", question: "Равен ли охват 22 мин охвату 11х2 мин?", correctAnswer: "Нет: 22 мин = 150 100, а 11х2 мин = 988 400", wrongAnswers: ["Да, около 500 000", "Нет, 22 мин больше", "Да, хронометраж равен", "Нет, разница 10%"] },
+  { category: "РАДИО", question: "Ежедневная утренняя программа на радио КП?", correctAnswer: "«Утро с Ночнушкой»", wrongAnswers: ["«Утро на радио КП»", "«Доброе утро с КП»", "«Комсомольское утро»", "«Утренний эфир»"] },
+  { category: "РАДИО", question: "Автор и ведущий программы «Мужской разговор»?", correctAnswer: "Владимир Ворсобин", wrongAnswers: ["Сергей Минаев", "Александр Гамов", "Павел Бунич", "Алексей Никольский"] },
+  { category: "РАДИО", question: "Что входит в конструктор «Ночнушка-Байкер» (150 сек)?", correctAnswer: "1 розыгрыш + 2 шутки", wrongAnswers: ["2 розыгрыша + 1 анекдот", "3 шутки + 1 песня", "1 интервью + 2 шутки", "2 анекдота + 1 новость"] },
+  { category: "РАДИО", question: "Какая программа выходит на радио КП на сон грядущий?", correctAnswer: "«Сказки перед сном»", wrongAnswers: ["«Вечерний разговор»", "«Доброй ночи»", "«Перед сном с КП»", "«Ночной эфир»"] },
 
-  // ПРИНТ
-  { category: "ПРИНТ", question: "Аудитория одного номера газеты КП?", correctAnswer: "3,6 млн", wrongAnswers: ["1,5 млн", "5,2 млн", "2,1 млн", "4,8 млн"] },
-  { category: "ПРИНТ", question: "В скольких регионах распространяется газета (включая 4 региона Новороссии)?", correctAnswer: "89 регионов", wrongAnswers: ["45 регионов", "65 регионов", "72 региона", "55 регионов"] },
-  { category: "ПРИНТ", question: "Сколько раз можно упомянуть компанию в статье без пометки «реклама»?", correctAnswer: "1-2 раза", wrongAnswers: ["3-5 раз", "Без ограничений", "Ни разу", "5-7 раз"] },
-  { category: "ПРИНТ", question: "Какой тираж бизнес-журналов к ПМЭФ/ВЭФ?", correctAnswer: "5 000 экз", wrongAnswers: ["10 000 экз", "2 000 экз", "15 000 экз", "1 000 экз"] },
-  { category: "ПРИНТ", question: "Какой тираж журнала «Хороший доктор»?", correctAnswer: "10 000 экз", wrongAnswers: ["5 000 экз", "20 000 экз", "3 000 экз", "15 000 экз"] },
-  { category: "ПРИНТ", question: "Как часто выходит «Хороший доктор»?", correctAnswer: "1 раз в квартал", wrongAnswers: ["1 раз в месяц", "2 раза в год", "Еженедельно", "1 раз в 2 месяца"] },
-  { category: "ПРИНТ", question: "На скольких медфорумах распространяется «Хороший доктор» в 2025?", correctAnswer: "Более 70", wrongAnswers: ["Более 30", "Более 100", "Более 50", "Более 20"] },
-  { category: "ПРИНТ", question: "В какой день выходит журнал «Телепрограмма»?", correctAnswer: "По средам", wrongAnswers: ["По понедельникам", "По пятницам", "По четвергам", "По вторникам"] },
-  { category: "ПРИНТ", question: "Сколько дней актуален журнал «Телепрограмма»?", correctAnswer: "1,5 недели", wrongAnswers: ["1 неделя", "2 недели", "3 дня", "1 месяц"] },
-  { category: "ПРИНТ", question: "Какова аудитория «Телепрограммы» на РФ?", correctAnswer: "4 055 700 чел", wrongAnswers: ["2 100 500 чел", "6 300 200 чел", "1 500 800 чел", "3 200 400 чел"] },
-  { category: "ПРИНТ", question: "Сколько полос «Телепрограммы» может быть на мелованной бумаге?", correctAnswer: "8 полос", wrongAnswers: ["4 полосы", "12 полос", "16 полос", "Все полосы"] },
-  { category: "ПРИНТ", question: "Какой процент женщин в аудитории «Телепрограммы»?", correctAnswer: "51%", wrongAnswers: ["65%", "40%", "58%", "73%"] },
-  { category: "ПРИНТ", question: "Какой процент аудитории «Телепрограммы» имеет средний доход и выше?", correctAnswer: "55%", wrongAnswers: ["35%", "70%", "45%", "80%"] },
-  { category: "ПРИНТ", question: "Основные форматы интеграции в журнале «Телепрограмма»?", correctAnswer: "Модульная реклама, спонсорство рубрики, брендирование номера, вкладка, приклейка, суперобложка, обложка + полоса/разворот, спецпроект", wrongAnswers: ["Только модульная реклама и статьи на правах рекламы", "Баннеры, видеореклама, нативные интеграции", "Только обложка и спонсорство рубрик", "Контекстная реклама, ретаргетинг, programmatic"] },
+  // ПЕЧАТЬ
+  { category: "ПЕЧАТЬ", question: "Количество читателей одного номера?", correctAnswer: "6,3 млн на Россию, 2,9 млн на Москву", wrongAnswers: ["3,5 млн на Россию, 1,2 млн на Москву", "10 млн на Россию, 5 млн на Москву", "8,1 млн на Россию, 3,5 млн на Москву", "4,8 млн на Россию, 2,1 млн на Москву"] },
+  { category: "ПЕЧАТЬ", question: "Где больше читателей у «КП»?", correctAnswer: "В регионах", wrongAnswers: ["В Москве", "В Санкт-Петербурге", "Поровну в Москве и регионах", "В областных центрах"] },
+  { category: "ПЕЧАТЬ", question: "Сколько в среднем времени уделяют чтению одного номера?", correctAnswer: "46 минут", wrongAnswers: ["15 минут", "30 минут", "60 минут", "20 минут"] },
+  { category: "ПЕЧАТЬ", question: "Сколько человек в среднем читают один номер?", correctAnswer: "7 человек", wrongAnswers: ["3 человека", "5 человек", "10 человек", "12 человек"] },
+  { category: "ПЕЧАТЬ", question: "В какие дни выходит «КП» в Москве?", correctAnswer: "Вторник, четверг, пятница", wrongAnswers: ["Понедельник, среда, пятница", "Вторник, среда, четверг", "Понедельник, вторник, среда", "Среда, четверг, пятница"] },
+  { category: "ПЕЧАТЬ", question: "В какие дни выходит «КП Толстушка»?", correctAnswer: "Вторник, пятница в Москве; понедельник, среда, четверг в регионах", wrongAnswers: ["Понедельник, четверг везде", "Среда, суббота везде", "Только по пятницам", "Ежедневно кроме выходных"] },
+  { category: "ПЕЧАТЬ", question: "Сколько полос в стандартной «КП»?", correctAnswer: "32 полосы", wrongAnswers: ["16 полос", "24 полосы", "40 полос", "48 полос"] },
+  { category: "ПЕЧАТЬ", question: "Сколько полос в «КП Толстушке»?", correctAnswer: "56 полос", wrongAnswers: ["32 полосы", "48 полос", "64 полосы", "72 полосы"] },
+  { category: "ПЕЧАТЬ", question: "Сколько выходит еженедельников?", correctAnswer: "6 выпусков", wrongAnswers: ["3 выпуска", "4 выпуска", "5 выпусков", "8 выпусков"] },
+  { category: "ПЕЧАТЬ", question: "Перечислите наши еженедельники?", correctAnswer: "Дача, Сад-Огород, Толстушка-Кроссворды, Телепрограмма, Досуг на даче, Дача. Цветы", wrongAnswers: ["Семья, Здоровье, Спорт, Финансы, Культура, Отдых", "Кулинария, Ремонт, Авто, Мода, Путешествия, Хобби", "Новости недели, Бизнес, Технологии, Недвижимость, Образование, Детский", "Политика, Экономика, Общество, Наука, История, Культура"] },
+  { category: "ПЕЧАТЬ", question: "Назовите размеры рекламных полос в газете?", correctAnswer: "Целая полоса, 1/2, 1/4, 1/8, 1/16, 1/32, модуль 4×4, модульная реклама (от 20 кв. см)", wrongAnswers: ["Только целая полоса и 1/2", "Целая, 1/3, 1/6, 1/9", "Целая, 1/2, 1/3, 1/4, модуль 3×3", "Целая, 1/4, 1/8, баннер 5×10"] },
+  { category: "ПЕЧАТЬ", question: "Сколько стоит размещение рекламного объявления в «КП»?", correctAnswer: "Зависит от: региона выхода, размера макета, рубрики, расположения на полосе, дня недели", wrongAnswers: ["Фиксированная цена 50 000 рублей", "Только от размера макета", "Зависит только от региона и дня недели", "Цена одинаковая для всех регионов — 100 000 рублей"] },
+  { category: "ПЕЧАТЬ", question: "Сколько рубрик в справочнике АиФ?", correctAnswer: "58 рубрик", wrongAnswers: ["25 рубрик", "40 рубрик", "75 рубрик", "100 рубрик"] },
+  { category: "ПЕЧАТЬ", question: "В каком журнале можно разместить рекламу?", correctAnswer: "«Дарья» (еженедельник, издается с 1998 г., тираж 131 000, аудитория женщины 35+)", wrongAnswers: ["«Комсомолец» (ежемесячник, издается с 2005 г.)", "«Огонёк» (еженедельник, издается с 1923 г.)", "«Караван историй» (ежемесячник, издается с 2001 г.)", "«Вокруг света» (ежемесячник, издается с 1861 г.)"] },
 
-  // SMM
-  { category: "SMM", question: "Что НЕ является инструментом продвижения в SMM?", correctAnswer: "Контекстная реклама", wrongAnswers: ["Таргетированная реклама", "Посев в каналах", "Блогеры", "Публикации в сообществах"] },
-  { category: "SMM", question: "При каком количестве подписчиков соцсеть включается в перечень РКН?", correctAnswer: "Более 10 000", wrongAnswers: ["Более 1 000", "Более 50 000", "Более 5 000", "Более 100 000"] },
-  { category: "SMM", question: "Можно ли опубликовать пост в соцсетях КП только для конкретного региона?", correctAnswer: "Нет, технически невозможно", wrongAnswers: ["Да, во всех соцсетях", "Только в ВКонтакте", "Только в Телеграм", "Да, за дополнительную плату"] },
-  { category: "SMM", question: "Что означает метрика «просмотры» в Телеграм?", correctAnswer: "Сколько уникальных пользователей увидело пост (5 раз увидел = 1 ед.)", wrongAnswers: ["Общее количество показов поста", "Сколько раз пост был переслан", "Количество кликов по посту", "Число подписчиков, прочитавших пост"] },
-  { category: "SMM", question: "Чем отличаются «просмотры» в ВКонтакте от «просмотров» в Телеграм?", correctAnswer: "В ВК: 5 раз увидел = 5 просмотров. В ТГ: 5 раз увидел = 1 просмотр", wrongAnswers: ["Ничем не отличаются", "В ТГ считаются только подписчики", "В ВК не считаются повторные просмотры", "В ВК просмотры = клики"] },
-  { category: "SMM", question: "Где посмотреть количество просмотров поста в Телеграм?", correctAnswer: "«Глазик» под постом", wrongAnswers: ["В настройках канала", "Запросить статистику у админа", "В рекламном кабинете", "Нигде, данные недоступны"] },
-  { category: "SMM", question: "Что такое «охват» в ВКонтакте и Одноклассниках?", correctAnswer: "Количество уникальных пользователей, увидевших пост (5 раз = 1 ед.)", wrongAnswers: ["Общее число показов поста", "Количество подписчиков группы", "Число репостов и лайков", "Количество комментариев"] },
-  { category: "SMM", question: "Что такое «дочитывания» (прочтения) в Дзене?", correctAnswer: "Количество пользователей, дочитавших статью до конца", wrongAnswers: ["Количество открытий статьи", "Число просмотров превью", "Количество лайков на статью", "Время чтения статьи"] },
-  { category: "SMM", question: "Что такое «показы» в Дзене для статьи?", correctAnswer: "Количество пользователей, увидевших превью статьи в ленте", wrongAnswers: ["Дочитывания", "Переходы", "Подписчики", "Репосты"] },
-  { category: "SMM", question: "Что такое CTR?", correctAnswer: "Показатель кликабельности — сколько из увидевших объявление кликнули по нему", wrongAnswers: ["Стоимость клика", "Показы", "Вовлечённость", "Стоимость охвата"] },
-  { category: "SMM", question: "Что такое CPC?", correctAnswer: "Стоимость клика", wrongAnswers: ["Стоимость видео", "Стоимость охвата", "Кликабельность", "Стоимость лида"] },
-  { category: "SMM", question: "Что такое CPV?", correctAnswer: "Стоимость просмотра видео", wrongAnswers: ["Стоимость клика", "Стоимость охвата", "Стоимость лида", "Вовлечённость"] },
-  { category: "SMM", question: "Что такое CPU?", correctAnswer: "Стоимость одного охваченного пользователя", wrongAnswers: ["Стоимость клика", "Стоимость видео", "Стоимость лида", "Процессор"] },
-  { category: "SMM", question: "Что такое CPL?", correctAnswer: "Стоимость лида (заявки) — целевого действия", wrongAnswers: ["Стоимость клика", "Стоимость видео", "Стоимость охвата", "Кликабельность"] },
-  { category: "SMM", question: "Что такое ER/ERR?", correctAnswer: "Вовлечённость (действия/охват)", wrongAnswers: ["Кликабельность", "Стоимость охвата", "Ошибки", "Рейтинг"] },
-  { category: "SMM", question: "Что такое «органический охват»?", correctAnswer: "Уникальные просмотры без дополнительного продвижения и стимуляции", wrongAnswers: ["Охват с помощью таргетированной рекламы", "Просмотры от подписчиков конкурентов", "Охват через блогеров", "Платный охват аудитории"] },
-  { category: "SMM", question: "Можно ли отследить клики по ссылке в посте Телеграм?", correctAnswer: "Нет, данные недоступны", wrongAnswers: ["Да, в статистике канала", "Да, под постом", "Да, через бота аналитики", "Да, в рекламном кабинете"] },
+  // DIGITAL TV
+  { category: "DIGITAL TV", question: "Что такое Digital TV?", correctAnswer: "Медиапродукт для рекламы на ТВ в коммерческих местах (кафе, ТЦ, залы ожидания, фитнес)", wrongAnswers: ["Цифровое телевидение для домашнего просмотра", "Платформа для онлайн-трансляций", "Кабельное ТВ с HD-качеством", "Интернет-телевидение для смартфонов"] },
+  { category: "DIGITAL TV", question: "Охват Digital TV?", correctAnswer: "2300 точек, 3,3 млн уников/месяц, 450 млн контактов/месяц", wrongAnswers: ["1000 точек, 1 млн уников/месяц, 200 млн контактов/месяц", "5000 точек, 10 млн уников/месяц, 1 млрд контактов/месяц", "500 точек, 500 тыс уников/месяц, 100 млн контактов/месяц", "10000 точек, 20 млн уников/месяц, 2 млрд контактов/месяц"] },
+  { category: "DIGITAL TV", question: "Стандартная длительность рекламного ролика Digital TV?", correctAnswer: "15 секунд", wrongAnswers: ["10 секунд", "30 секунд", "20 секунд", "45 секунд"] },
+  { category: "DIGITAL TV", question: "Сколько раз в час крутится рекламный ролик на Digital TV?", correctAnswer: "6 раз в час", wrongAnswers: ["3 раза в час", "10 раз в час", "12 раз в час", "4 раза в час"] },
+  { category: "DIGITAL TV", question: "Какие тематики запрещены на Digital TV?", correctAnswer: "БАДы, медицина, финансы, азартные игры, алкоголь, табак", wrongAnswers: ["Только алкоголь и табак", "Продукты питания и напитки", "Автомобили и недвижимость", "Образование и туризм"] },
+  { category: "DIGITAL TV", question: "Минимальный бюджет для размещения на Digital TV?", correctAnswer: "300 000 рублей", wrongAnswers: ["100 000 рублей", "500 000 рублей", "1 000 000 рублей", "150 000 рублей"] },
 
-  // СПЕЦПРОЕКТЫ
-  { category: "СПЕЦПРОЕКТЫ", question: "Что главное в спецпроекте?", correctAnswer: "Креативная идея", wrongAnswers: ["Большой бюджет", "Длительность", "Площадки", "Охват"] },
-  { category: "СПЕЦПРОЕКТЫ", question: "Продаёт ли КП индивидуальные SEO-обзоры?", correctAnswer: "Нет, только редакционные", wrongAnswers: ["Да", "Да, от 100 000", "Только крупным", "Да, на год"] },
-  { category: "СПЕЦПРОЕКТЫ", question: "Что является альтернативой индивидуальным SEO-обзорам?", correctAnswer: "Лендинг с SEO", wrongAnswers: ["Баннеры", "Статья в газете", "Радиоролик", "Пост в соцсетях"] },
-  { category: "СПЕЦПРОЕКТЫ", question: "Что КП продаёт по умолчанию в спецпроектах?", correctAnswer: "Просмотры и показы", wrongAnswers: ["Клики", "Лиды", "Охват", "Подписчиков"] },
+  // EVENTS
+  { category: "EVENTS", question: "На какой event-площадке проходят мероприятия КП?", correctAnswer: "КП-Холл (Старый Арбат, 10)", wrongAnswers: ["Crocus City Hall", "Лужники", "ВДНХ", "Олимпийский"] },
+  { category: "EVENTS", question: "Вместимость КП-Холла?", correctAnswer: "350 человек", wrongAnswers: ["150 человек", "500 человек", "800 человек", "1000 человек"] },
+  { category: "EVENTS", question: "Какие форматы event-мероприятий проводит КП?", correctAnswer: "Конференции, круглые столы, пресс-конференции, концерты, презентации, кинопоказы", wrongAnswers: ["Только конференции и семинары", "Только концерты и фестивали", "Только выставки и ярмарки", "Только спортивные соревнования"] },
+  { category: "EVENTS", question: "Какая комиссия за продажу билетов через ticketland.ru?", correctAnswer: "3-7% от стоимости билета", wrongAnswers: ["10-15%", "1-2%", "15-20%", "5%"] },
+  { category: "EVENTS", question: "Сколько длится стандартный прямой эфир с мероприятия?", correctAnswer: "1,5-2 часа", wrongAnswers: ["30-40 минут", "3-4 часа", "45 минут", "5-6 часов"] },
 
-  // МЕРОПРИЯТИЯ
-  { category: "МЕРОПРИЯТИЯ", question: "Какой формат конференций использует КП?", correctAnswer: "B2B2C", wrongAnswers: ["B2B", "B2C", "C2C", "B2G"] },
-  { category: "МЕРОПРИЯТИЯ", question: "Какие активности входят в понятие «Деловые мероприятия»?", correctAnswer: "Профильные конференции по сектору или для клиента, клубы комьюнити, открытые студии на форумах, открытые студии под клиента", wrongAnswers: ["Только пресс-конференции и брифинги для СМИ", "Корпоративы, тимбилдинги, праздничные мероприятия", "Выставки, ярмарки, промо-акции в торговых центрах", "Вебинары, онлайн-трансляции, подкасты"] },
-  { category: "МЕРОПРИЯТИЯ", question: "Что НЕ является преимуществом присутствия на форумах?", correctAnswer: "Снижение стоимости рекламы", wrongAnswers: ["Имидж эксперта", "Расширение пула клиентов", "Возможность встретить ЛПР", "Получение инсайтов отрасли"] },
-  { category: "МЕРОПРИЯТИЯ", question: "Какие премии организует медиагруппа КП?", correctAnswer: "50 брендов, Маршрут построен, Экопремия, Джентельмен года, 25 фермеров, Edtech, Дом мечты", wrongAnswers: ["Экопремия, Джентельмен, 25 фермеров, Edtech, Событие года", "Джентельмен, 25 фермеров, Edtech, Событие года", "30 брендов, Маршрут, Экопремия", "40 фермеров, Edtech, Событие года"] },
-
-  // ДОПОЛНИТЕЛЬНО
-  { category: "ДОПОЛНИТЕЛЬНО", question: "Входит ли операторская деятельность в работу ДСК?", correctAnswer: "Да", wrongAnswers: ["Нет", "Только госзаказы", "Только крупные", "С 2026"] },
-  { category: "ДОПОЛНИТЕЛЬНО", question: "На каком портале размещается информация о госзакупках?", correctAnswer: "zakupki.gov.ru", wrongAnswers: ["gosuslugi.ru", "nalog.ru", "torgi.gov.ru", "goszakaz.ru"] },
-  { category: "ДОПОЛНИТЕЛЬНО", question: "Какой ФЗ регулирует закупки бюджетных учреждений?", correctAnswer: "44-ФЗ", wrongAnswers: ["223-ФЗ", "94-ФЗ", "115-ФЗ", "152-ФЗ"] },
-  { category: "ДОПОЛНИТЕЛЬНО", question: "Какой ФЗ регулирует закупки предприятий с долей государства ≥50%?", correctAnswer: "223-ФЗ", wrongAnswers: ["44-ФЗ", "94-ФЗ", "115-ФЗ", "152-ФЗ"] },
+  // ОБЩЕЕ
+  { category: "ОБЩЕЕ", question: "В каком году основана «Комсомольская правда»?", correctAnswer: "1925", wrongAnswers: ["1917", "1930", "1945", "1955"] },
+  { category: "ОБЩЕЕ", question: "Кто генеральный директор ЗАО «Комсомольская правда»?", correctAnswer: "Владимир Сунгоркин", wrongAnswers: ["Павел Гусев", "Александр Гамов", "Сергей Минаев", "Владимир Ворсобин"] },
+  { category: "ОБЩЕЕ", question: "Какие медиапродукты входят в холдинг КП?", correctAnswer: "Газета, сайт, радио, ТВ, соцсети, журналы", wrongAnswers: ["Только газета и сайт", "Газета, радио, журналы", "Только digital-продукты", "Сайт, радио, соцсети"] },
+  { category: "ОБЩЕЕ", question: "Главная ценность КП для рекламодателя?", correctAnswer: "Мультиплатформенность: охват аудитории через разные каналы", wrongAnswers: ["Только большой тираж газеты", "Только посещаемость сайта", "Только аудитория радио", "Низкие цены на рекламу"] },
+  { category: "ОБЩЕЕ", question: "Как правильно: Комсомольская Правда или Комсомольская правда?", correctAnswer: "Комсомольская правда (с маленькой буквы)", wrongAnswers: ["Комсомольская Правда (с большой буквы)", "КомсомольскаЯ ПравдА", "КОМСОМОЛЬСКАЯ ПРАВДА", "Оба варианта верны"] }
 ];
 
-const categoryColors = {
-  "ДИДЖИТАЛ": { light: "bg-blue-100", border: "border-blue-400", text: "text-blue-800" },
-  "РАДИО": { light: "bg-orange-100", border: "border-orange-400", text: "text-orange-800" },
-  "ПРИНТ": { light: "bg-green-100", border: "border-green-400", text: "text-green-800" },
-  "SMM": { light: "bg-yellow-100", border: "border-yellow-400", text: "text-yellow-800" },
-  "СПЕЦПРОЕКТЫ": { light: "bg-purple-100", border: "border-purple-400", text: "text-purple-800" },
-  "МЕРОПРИЯТИЯ": { light: "bg-pink-100", border: "border-pink-400", text: "text-pink-800" },
-  "ДОПОЛНИТЕЛЬНО": { light: "bg-gray-100", border: "border-gray-400", text: "text-gray-800" },
-};
+const { useState, useEffect, useCallback, useRef } = React;
 
-const categories = ["ВСЕ", ...Object.keys(categoryColors)];
-const shuffleArray = (arr) => { const s = [...arr]; for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; } return s; };
+// Leaderboard Component
+function Leaderboard({ scores }) {
+  return (
+    <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full">
+      <div className="text-center mb-4">
+        <div className="text-5xl mb-3">🏆</div>
+        <h3 className="text-2xl font-bold text-gray-800 mb-1">Таблица рекордов</h3>
+        <p className="text-gray-500 text-sm">Топ-10 игроков</p>
+      </div>
+      
+      <div className="space-y-2">
+        {scores.length === 0 ? (
+          <div className="text-center text-gray-400 py-8">
+            Пока нет результатов
+          </div>
+        ) : (
+          scores.map((entry, index) => (
+            <div
+              key={index}
+              className={`flex items-center justify-between p-3 rounded-xl ${
+                index === 0
+                  ? 'bg-gradient-to-r from-yellow-100 to-yellow-200 border-2 border-yellow-400'
+                  : index === 1
+                  ? 'bg-gradient-to-r from-gray-100 to-gray-200 border-2 border-gray-400'
+                  : index === 2
+                  ? 'bg-gradient-to-r from-orange-100 to-orange-200 border-2 border-orange-400'
+                  : 'bg-gray-50 border-2 border-gray-200'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="text-2xl font-bold w-8 text-center">
+                  {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`}
+                </span>
+                <div>
+                  <div className="font-semibold text-gray-800">{entry.name}</div>
+                  <div className="text-xs text-gray-500">{entry.date}</div>
+                </div>
+              </div>
+              <div className="text-xl font-bold text-indigo-600">{entry.score}</div>
+            </div>
+          ))
+        )}
+      </div>
+      
+      {scores.length > 0 && (
+        <button
+          onClick={() => {
+            if (confirm('Вы уверены, что хотите очистить таблицу рекордов?')) {
+              localStorage.removeItem('tetrisLeaderboard');
+              window.location.reload();
+            }
+          }}
+          className="w-full mt-4 py-2 bg-red-100 text-red-600 rounded-xl font-semibold hover:bg-red-200 transition text-sm"
+        >
+          Очистить таблицу
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Tetris shapes
+const SHAPES = [
+  [[1,1,1,1]], // I
+  [[1,1],[1,1]], // O
+  [[0,1,0],[1,1,1]], // T
+  [[1,0,0],[1,1,1]], // L
+  [[0,0,1],[1,1,1]], // J
+  [[0,1,1],[1,1,0]], // S
+  [[1,1,0],[0,1,1]], // Z
+];
+
+const COLORS = ['#00f0f0', '#f0f000', '#a000f0', '#f0a000', '#0000f0', '#00f000', '#f00000'];
+
+function TetrisGame() {
+  const [board, setBoard] = useState(Array(20).fill().map(() => Array(10).fill(0)));
+  const [currentPiece, setCurrentPiece] = useState(null);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [score, setScore] = useState(0);
+  const [gameOver, setGameOver] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [gameStarted, setGameStarted] = useState(false);
+  const [playerName, setPlayerName] = useState('');
+  const [nameEntered, setNameEntered] = useState(false);
+  const [leaderboard, setLeaderboard] = useState([]);
+  const gameLoopRef = useRef(null);
+
+  useEffect(() => {
+    const savedLeaderboard = localStorage.getItem('tetrisLeaderboard');
+    if (savedLeaderboard) {
+      setLeaderboard(JSON.parse(savedLeaderboard));
+    }
+  }, []);
+
+  const createNewPiece = () => {
+    const shapeIndex = Math.floor(Math.random() * SHAPES.length);
+    return {
+      shape: SHAPES[shapeIndex],
+      color: COLORS[shapeIndex]
+    };
+  };
+
+  const checkCollision = (piece, pos, testBoard = board) => {
+    if (!piece) return false;
+    for (let y = 0; y < piece.shape.length; y++) {
+      for (let x = 0; x < piece.shape[y].length; x++) {
+        if (piece.shape[y][x]) {
+          const newX = pos.x + x;
+          const newY = pos.y + y;
+          if (newX < 0 || newX >= 10 || newY >= 20) return true;
+          if (newY >= 0 && testBoard[newY][newX]) return true;
+        }
+      }
+    }
+    return false;
+  };
+
+  const mergePiece = () => {
+    if (!currentPiece) return board;
+    const newBoard = board.map(row => [...row]);
+    for (let y = 0; y < currentPiece.shape.length; y++) {
+      for (let x = 0; x < currentPiece.shape[y].length; x++) {
+        if (currentPiece.shape[y][x] && position.y + y >= 0) {
+          newBoard[position.y + y][position.x + x] = currentPiece.color;
+        }
+      }
+    }
+    return newBoard;
+  };
+
+  const clearLines = (boardToCheck) => {
+    let linesCleared = 0;
+    const newBoard = boardToCheck.filter(row => {
+      if (row.every(cell => cell !== 0)) {
+        linesCleared++;
+        return false;
+      }
+      return true;
+    });
+    while (newBoard.length < 20) {
+      newBoard.unshift(Array(10).fill(0));
+    }
+    return { newBoard, linesCleared };
+  };
+
+  const moveDown = useCallback(() => {
+    if (!currentPiece || gameOver || isPaused || !gameStarted) return;
+    
+    const newPos = { ...position, y: position.y + 1 };
+    if (checkCollision(currentPiece, newPos)) {
+      const merged = mergePiece();
+      const { newBoard, linesCleared } = clearLines(merged);
+      setBoard(newBoard);
+      setScore(s => s + linesCleared * 100);
+      
+      const newPiece = createNewPiece();
+      const startPos = { x: 4, y: 0 };
+      if (checkCollision(newPiece, startPos, newBoard)) {
+        setGameOver(true);
+        saveScore(score + linesCleared * 100);
+      } else {
+        setCurrentPiece(newPiece);
+        setPosition(startPos);
+      }
+    } else {
+      setPosition(newPos);
+    }
+  }, [currentPiece, position, board, gameOver, isPaused]);
+
+  const moveLeft = () => {
+    if (!currentPiece || gameOver || isPaused || !gameStarted) return;
+    const newPos = { ...position, x: position.x - 1 };
+    if (!checkCollision(currentPiece, newPos)) {
+      setPosition(newPos);
+    }
+  };
+
+  const moveRight = () => {
+    if (!currentPiece || gameOver || isPaused || !gameStarted) return;
+    const newPos = { ...position, x: position.x + 1 };
+    if (!checkCollision(currentPiece, newPos)) {
+      setPosition(newPos);
+    }
+  };
+
+  const rotate = () => {
+    if (!currentPiece || gameOver || isPaused || !gameStarted) return;
+    const rotated = currentPiece.shape[0].map((_, i) =>
+      currentPiece.shape.map(row => row[i]).reverse()
+    );
+    const rotatedPiece = { ...currentPiece, shape: rotated };
+    if (!checkCollision(rotatedPiece, position)) {
+      setCurrentPiece(rotatedPiece);
+    }
+  };
+
+  const drop = () => {
+    if (!currentPiece || gameOver || isPaused || !gameStarted) return;
+    let newPos = { ...position };
+    while (!checkCollision(currentPiece, { ...newPos, y: newPos.y + 1 })) {
+      newPos.y++;
+    }
+    setPosition(newPos);
+    moveDown();
+  };
+
+  useEffect(() => {
+    const handleKeyPress = (e) => {
+      if (gameOver) return;
+      switch(e.key) {
+        case 'ArrowLeft': moveLeft(); break;
+        case 'ArrowRight': moveRight(); break;
+        case 'ArrowDown': moveDown(); break;
+        case 'ArrowUp': rotate(); break;
+        case ' ': drop(); break;
+        case 'p': case 'P': togglePause(); break;
+      }
+    };
+    window.addEventListener('keydown', handleKeyPress);
+    return () => window.removeEventListener('keydown', handleKeyPress);
+  }, [currentPiece, position, gameOver, isPaused, gameStarted]);
+
+  useEffect(() => {
+    if (!currentPiece && !gameOver && gameStarted) {
+      const newPiece = createNewPiece();
+      setCurrentPiece(newPiece);
+      setPosition({ x: 4, y: 0 });
+    }
+  }, [currentPiece, gameOver, gameStarted]);
+
+  useEffect(() => {
+    if (!isPaused && !gameOver && gameStarted) {
+      gameLoopRef.current = setInterval(moveDown, 800);
+    }
+    return () => clearInterval(gameLoopRef.current);
+  }, [moveDown, isPaused, gameOver, gameStarted]);
+
+  const startGame = () => {
+    if (!nameEntered) return;
+    setGameStarted(true);
+    setGameOver(false);
+    setIsPaused(false);
+  };
+
+  const startGameAnonymous = () => {
+    setPlayerName('Гость');
+    setNameEntered(true);
+    setGameStarted(true);
+    setGameOver(false);
+    setIsPaused(false);
+  };
+
+  const handleNameSubmit = (e) => {
+    e.preventDefault();
+    if (playerName.trim()) {
+      setNameEntered(true);
+    }
+  };
+
+  const saveScore = (finalScore) => {
+    // Only save score if player entered a real name (not "Гость")
+    if (playerName === 'Гость') return;
+    
+    const newEntry = {
+      name: playerName,
+      score: finalScore,
+      date: new Date().toLocaleString('ru-RU')
+    };
+    const updatedLeaderboard = [...leaderboard, newEntry]
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10); // Keep only top 10
+    setLeaderboard(updatedLeaderboard);
+    localStorage.setItem('tetrisLeaderboard', JSON.stringify(updatedLeaderboard));
+  };
+
+  const togglePause = () => {
+    if (gameStarted && !gameOver) {
+      setIsPaused(p => !p);
+    }
+  };
+
+  const resetGame = () => {
+    setBoard(Array(20).fill().map(() => Array(10).fill(0)));
+    setCurrentPiece(null);
+    setScore(0);
+    setGameOver(false);
+    setIsPaused(false);
+    setGameStarted(false);
+    setPlayerName('');
+    setNameEntered(false);
+  };
+
+  const renderBoard = () => {
+    const displayBoard = board.map(row => [...row]);
+    if (currentPiece && !gameOver) {
+      for (let y = 0; y < currentPiece.shape.length; y++) {
+        for (let x = 0; x < currentPiece.shape[y].length; x++) {
+          if (currentPiece.shape[y][x] && position.y + y >= 0) {
+            displayBoard[position.y + y][position.x + x] = currentPiece.color;
+          }
+        }
+      }
+    }
+    return displayBoard;
+  };
+
+  return (
+    <>
+    <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full">
+      <div className="text-center mb-6">
+        {nameEntered && playerName !== 'Гость' && <p className="text-indigo-600 font-semibold text-lg mb-2">Игрок: {playerName}</p>}
+        {nameEntered && playerName === 'Гость' && <p className="text-gray-500 font-semibold text-lg mb-2">Гостевая игра</p>}
+        <div className="text-2xl font-bold text-indigo-600">Очки: {score}</div>
+        {isPaused && gameStarted && <div className="text-yellow-600 font-semibold mt-2 text-sm">⏸ Пауза</div>}
+      </div>
+      
+      <div className="mx-auto mb-4" style={{ width: 'fit-content' }}>
+        <div className="tetris-board">
+          {renderBoard().map((row, y) => 
+            row.map((cell, x) => (
+              <div
+                key={`${y}-${x}`}
+                className="tetris-cell"
+                style={{
+                  backgroundColor: cell || '#f3f4f6',
+                  border: '1px solid #e5e7eb'
+                }}
+              />
+            ))
+          )}
+        </div>
+      </div>
+
+      <div className="space-y-2 mb-6">
+        {!nameEntered && !gameStarted && !gameOver && (
+          <form onSubmit={handleNameSubmit} className="space-y-2">
+            <input
+              type="text"
+              value={playerName}
+              onChange={(e) => setPlayerName(e.target.value)}
+              placeholder="Введите ваше имя"
+              maxLength={20}
+              className="w-full py-3 px-4 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 text-center"
+            />
+            <button
+              type="submit"
+              disabled={!playerName.trim()}
+              className={`w-full py-4 rounded-xl font-semibold text-lg transition ${
+                playerName.trim()
+                  ? 'bg-gradient-to-r from-green-600 to-green-700 text-white hover:shadow-lg'
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+              }`}
+            >
+              Продолжить
+            </button>
+            <button
+              type="button"
+              onClick={startGameAnonymous}
+              className="w-full py-4 bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-xl font-semibold text-lg hover:shadow-lg transition"
+            >
+              Пропустить
+            </button>
+          </form>
+        )}
+
+        {nameEntered && !gameStarted && !gameOver && (
+          <button
+            onClick={startGame}
+            className="w-full py-4 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl font-semibold text-lg hover:shadow-lg transition"
+          >
+            ▶ Старт
+          </button>
+        )}
+
+        {gameStarted && !gameOver && (
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={togglePause}
+              className={`py-4 text-lg ${isPaused ? 'bg-gradient-to-r from-green-600 to-green-700' : 'bg-gradient-to-r from-yellow-500 to-yellow-600'} text-white rounded-xl font-semibold hover:shadow-lg transition`}
+            >
+              {isPaused ? '▶ Продолжить' : '⏸ Пауза'}
+            </button>
+            <button
+              onClick={resetGame}
+              className="py-4 text-lg bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-xl font-semibold hover:shadow-lg transition"
+            >
+              🔄 Рестарт
+            </button>
+          </div>
+        )}
+
+        {gameOver && (
+          <button
+            onClick={resetGame}
+            className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold text-lg hover:shadow-lg transition"
+          >
+            🔄 Новая игра
+          </button>
+        )}
+      </div>
+
+      {gameOver && (
+        <div className="text-center">
+          <div className="text-xl font-bold text-red-600">Игра окончена!</div>
+        </div>
+      )}
+    </div>
+    <Leaderboard scores={leaderboard} />
+    </>
+  );
+}
 
 function QuizApp() {
-  const [mode, setMode] = React.useState('menu');
-  const [cat, setCat] = React.useState('ВСЕ');
-  const [idx, setIdx] = React.useState(0);
-  const [ans, setAns] = React.useState(null);
-  const [done, setDone] = React.useState(false);
-  const [score, setScore] = React.useState({ c: 0, w: 0 });
-  const [qs, setQs] = React.useState([]);
-  const [opts, setOpts] = React.useState([]);
+  const [mode, setMode] = useState('menu');
+  const [cat, setCat] = useState('ВСЕ');
+  const [qs, setQs] = useState([]);
+  const [idx, setIdx] = useState(0);
+  const [ans, setAns] = useState(null);
+  const [done, setDone] = useState(false);
+  const [score, setScore] = useState({ c: 0, w: 0 });
+  const [opts, setOpts] = useState([]);
+
+  const categories = ['ВСЕ', 'ДИДЖИТАЛ', 'РАДИО', 'ПЕЧАТЬ', 'DIGITAL TV', 'EVENTS', 'ОБЩЕЕ'];
+  const categoryColors = {
+    'ДИДЖИТАЛ': { light: 'bg-blue-100', text: 'text-blue-700', border: 'border-blue-300' },
+    'РАДИО': { light: 'bg-purple-100', text: 'text-purple-700', border: 'border-purple-300' },
+    'ПЕЧАТЬ': { light: 'bg-green-100', text: 'text-green-700', border: 'border-green-300' },
+    'DIGITAL TV': { light: 'bg-red-100', text: 'text-red-700', border: 'border-red-300' },
+    'EVENTS': { light: 'bg-yellow-100', text: 'text-yellow-700', border: 'border-yellow-300' },
+    'ОБЩЕЕ': { light: 'bg-indigo-100', text: 'text-indigo-700', border: 'border-indigo-300' }
+  };
 
   const filtered = cat === 'ВСЕ' ? quizData : quizData.filter(q => q.category === cat);
-  const genOpts = (q) => shuffleArray([q.correctAnswer, ...q.wrongAnswers.slice(0, 4)]);
 
-  const start = () => { const s = shuffleArray(filtered); setQs(s); setIdx(0); setScore({ c: 0, w: 0 }); setAns(null); setDone(false); setOpts(genOpts(s[0])); setMode('quiz'); };
-  const pick = (a) => { if (done) return; setAns(a); setDone(true); a === qs[idx].correctAnswer ? setScore(p => ({ ...p, c: p.c + 1 })) : setScore(p => ({ ...p, w: p.w + 1 })); };
-  const next = () => { if (idx < qs.length - 1) { const n = idx + 1; setIdx(n); setAns(null); setDone(false); setOpts(genOpts(qs[n])); } else setMode('results'); };
+  function start() {
+    const shuffled = [...filtered].sort(() => Math.random() - 0.5);
+    setQs(shuffled);
+    setIdx(0);
+    setScore({ c: 0, w: 0 });
+    setAns(null);
+    setDone(false);
+    setMode('quiz');
+  }
+
+  function pick(o) {
+    if (done) return;
+    setAns(o);
+    setDone(true);
+    setScore(s => o === q?.correctAnswer ? { ...s, c: s.c + 1 } : { ...s, w: s.w + 1 });
+  }
+
+  function next() {
+    if (idx < qs.length - 1) {
+      setIdx(idx + 1);
+      setAns(null);
+      setDone(false);
+    } else {
+      setMode('results');
+    }
+  }
+
+  useEffect(() => {
+    if (qs[idx]) {
+      const all = [qs[idx].correctAnswer, ...qs[idx].wrongAnswers].sort(() => Math.random() - 0.5);
+      setOpts(all);
+    }
+  }, [idx, qs]);
 
   const q = qs[idx], col = q ? categoryColors[q.category] : {};
 
   if (mode === 'menu') return (
     <div className="min-h-screen bg-gradient-to-br from-[#0c76e3] via-[#1e40af] to-[#7c3aed] p-4 flex items-center justify-center">
-      <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full">
-        <div className="text-center mb-8">
-          <div className="text-6xl mb-4">📰</div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Квиз-Аттестация</h1>
-          <p className="text-gray-500">Медиагруппа «Комсомольская правда»</p>
-          <p className="text-sm text-gray-400 mt-1">{quizData.length} вопросов</p>
+      <div className="flex gap-6 max-w-7xl w-full items-start justify-center flex-wrap xl:flex-nowrap">
+        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full">
+          <div className="text-center mb-8">
+            <img src="data:image/webp;base64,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" alt="КП Logo" className="w-24 h-24 mx-auto mb-4" />
+            <h1 className="text-3xl font-bold text-gray-800 mb-2">Квиз-Аттестация</h1>
+            <p className="text-gray-500">Медиагруппа «Комсомольская правда»</p>
+            <p className="text-sm text-gray-400 mt-1">{quizData.length} вопросов</p>
+          </div>
+          <select value={cat} onChange={(e) => setCat(e.target.value)} className="w-full p-3 border-2 rounded-xl mb-4">
+            {categories.map(c => <option key={c} value={c}>{c} {c !== 'ВСЕ' && `(${quizData.filter(q => q.category === c).length})`}</option>)}
+          </select>
+          <div className="grid grid-cols-2 gap-2 mb-6">
+            {Object.entries(categoryColors).map(([c, cl]) => (
+              <div 
+                key={c} 
+                onClick={() => setCat(c)} 
+                className={`${cl.light} ${cl.border} border-2 rounded-xl p-2 text-center cursor-pointer hover:scale-105 transition ${cat === c ? 'ring-2 ring-indigo-500' : ''}`}
+              >
+                <span className={`${cl.text} text-xs`}>{c}</span>
+                <div className={`${cl.text} text-lg font-bold`}>{quizData.filter(q => q.category === c).length}</div>
+              </div>
+            ))}
+          </div>
+          <button onClick={start} className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold text-lg hover:shadow-lg transition">
+            🚀 Начать ({filtered.length})
+          </button>
         </div>
-        <select value={cat} onChange={(e) => setCat(e.target.value)} className="w-full p-3 border-2 rounded-xl mb-4">{categories.map(c => <option key={c} value={c}>{c} {c !== 'ВСЕ' && `(${quizData.filter(q => q.category === c).length})`}</option>)}</select>
-        <div className="grid grid-cols-2 gap-2 mb-6">{Object.entries(categoryColors).map(([c, cl]) => <div key={c} onClick={() => setCat(c)} className={`${cl.light} ${cl.border} border-2 rounded-xl p-2 text-center cursor-pointer hover:scale-105 ${cat === c ? 'ring-2 ring-indigo-500' : ''}`}><span className={`${cl.text} text-xs`}>{c}</span><div className={`${cl.text} text-lg font-bold`}>{quizData.filter(q => q.category === c).length}</div></div>)}</div>
-        <button onClick={start} className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold text-lg">🚀 Начать ({filtered.length})</button>
+        
+        <TetrisGame />
       </div>
     </div>
   );
@@ -161,33 +622,101 @@ function QuizApp() {
   if (mode === 'quiz') return (
     <div className="min-h-screen bg-gradient-to-br from-[#0c76e3] via-[#1e40af] to-[#7c3aed] p-4">
       <div className="max-w-2xl mx-auto">
-        <div className="flex justify-between text-white text-sm mb-2"><span className="bg-white/20 px-3 py-1 rounded-full">{idx + 1}/{qs.length}</span><div className="flex gap-2"><span className="bg-green-500/80 px-3 py-1 rounded-full">✓{score.c}</span><span className="bg-red-500/80 px-3 py-1 rounded-full">✗{score.w}</span></div></div>
-        <div className="h-2 bg-white/20 rounded-full mb-4"><div className="h-full bg-green-400 rounded-full" style={{ width: `${((idx + 1) / qs.length) * 100}%` }} /></div>
-        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
-          <div className={`${col.light} ${col.border} border-b-4 p-4`}><span className={`${col.text} font-bold text-sm`}>{q?.category}</span></div>
-          <div className="p-6">
-            <h2 className="text-xl font-semibold mb-6">{q?.question}</h2>
-            <div className="space-y-3">{opts.map((o, i) => { const sel = ans === o, cor = o === q?.correctAnswer; let st = "bg-gray-50 border-gray-200 hover:bg-gray-100"; if (done) { if (cor) st = "bg-green-100 border-green-500"; else if (sel) st = "bg-red-100 border-red-500"; else st = "bg-gray-50 opacity-50"; } return <button key={i} onClick={() => pick(o)} disabled={done} className={`w-full p-4 rounded-xl border-2 text-left ${st}`}><div className="flex items-center gap-3"><span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${done && cor ? 'bg-green-500 text-white' : done && sel ? 'bg-red-500 text-white' : 'bg-gray-200'}`}>{done && cor ? '✓' : done && sel ? '✗' : String.fromCharCode(65 + i)}</span><span className="text-sm">{o}</span></div></button>; })}</div>
-            {done && <div className="mt-6"><div className={`p-4 rounded-xl mb-4 ${ans === q?.correctAnswer ? 'bg-green-100 border-green-400' : 'bg-red-100 border-red-400'} border-2`}><span className="text-2xl mr-2">{ans === q?.correctAnswer ? '🎉' : '😔'}</span><span className="font-bold">{ans === q?.correctAnswer ? 'Правильно!' : 'Неправильно!'}</span>{ans !== q?.correctAnswer && <p className="text-sm mt-2">Ответ: <b>{q?.correctAnswer}</b></p>}</div><button onClick={next} className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold">{idx < qs.length - 1 ? 'Далее →' : 'Результаты 🏆'}</button></div>}
+        <div className="flex justify-between text-white text-sm mb-2">
+          <span className="bg-white/20 px-3 py-1 rounded-full">{idx + 1}/{qs.length}</span>
+          <div className="flex gap-2">
+            <span className="bg-green-500/80 px-3 py-1 rounded-full">✓{score.c}</span>
+            <span className="bg-red-500/80 px-3 py-1 rounded-full">✗{score.w}</span>
           </div>
         </div>
-        <button onClick={() => setMode('menu')} className="mt-4 text-white/70 text-sm">← Меню</button>
+        <div className="h-2 bg-white/20 rounded-full mb-4">
+          <div className="h-full bg-green-400 rounded-full transition-all" style={{ width: `${((idx + 1) / qs.length) * 100}%` }} />
+        </div>
+        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+          <div className={`${col.light} ${col.border} border-b-4 p-4`}>
+            <span className={`${col.text} font-bold text-sm`}>{q?.category}</span>
+          </div>
+          <div className="p-6">
+            <h2 className="text-xl font-semibold mb-6">{q?.question}</h2>
+            <div className="space-y-3">
+              {opts.map((o, i) => {
+                const sel = ans === o, cor = o === q?.correctAnswer;
+                let st = "bg-gray-50 border-gray-200 hover:bg-gray-100";
+                if (done) {
+                  if (cor) st = "bg-green-100 border-green-500";
+                  else if (sel) st = "bg-red-100 border-red-500";
+                  else st = "bg-gray-50 opacity-50";
+                }
+                return (
+                  <button 
+                    key={i} 
+                    onClick={() => pick(o)} 
+                    disabled={done} 
+                    className={`w-full p-4 rounded-xl border-2 text-left transition ${st}`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${done && cor ? 'bg-green-500 text-white' : done && sel ? 'bg-red-500 text-white' : 'bg-gray-200'}`}>
+                        {done && cor ? '✓' : done && sel ? '✗' : String.fromCharCode(65 + i)}
+                      </span>
+                      <span className="text-sm">{o}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+            {done && (
+              <div className="mt-6">
+                <div className={`p-4 rounded-xl mb-4 ${ans === q?.correctAnswer ? 'bg-green-100 border-green-400' : 'bg-red-100 border-red-400'} border-2`}>
+                  <span className="text-2xl mr-2">{ans === q?.correctAnswer ? '🎉' : '😔'}</span>
+                  <span className="font-bold">{ans === q?.correctAnswer ? 'Правильно!' : 'Неправильно!'}</span>
+                  {ans !== q?.correctAnswer && <p className="text-sm mt-2">Ответ: <b>{q?.correctAnswer}</b></p>}
+                </div>
+                <button onClick={next} className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg transition">
+                  {idx < qs.length - 1 ? 'Далее →' : 'Результаты 🏆'}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+        <button onClick={() => setMode('menu')} className="mt-4 text-white/70 text-sm hover:text-white transition">← Меню</button>
       </div>
     </div>
   );
 
-  if (mode === 'results') { const pct = Math.round((score.c / qs.length) * 100); return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0c76e3] via-[#1e40af] to-[#7c3aed] p-4 flex items-center justify-center">
-      <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center">
-        <div className="text-7xl mb-4">{pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : pct >= 50 ? '👍' : '💪'}</div>
-        <h1 className="text-3xl font-bold mb-2">{pct >= 90 ? 'Превосходно!' : pct >= 70 ? 'Отлично!' : pct >= 50 ? 'Хорошо!' : 'Попробуйте ещё!'}</h1>
-        <div className="my-8 relative w-40 h-40 mx-auto"><svg className="w-full h-full -rotate-90"><circle cx="80" cy="80" r="70" stroke="#e5e7eb" strokeWidth="12" fill="none" /><circle cx="80" cy="80" r="70" stroke={pct >= 70 ? '#22c55e' : pct >= 50 ? '#eab308' : '#ef4444'} strokeWidth="12" fill="none" strokeDasharray={`${pct * 4.4} 440`} strokeLinecap="round" /></svg><div className="absolute inset-0 flex items-center justify-center text-4xl font-bold">{pct}%</div></div>
-        <div className="flex gap-4 mb-8"><div className="bg-green-100 rounded-2xl p-4 flex-1"><div className="text-3xl font-bold text-green-600">{score.c}</div><div className="text-sm text-green-700">Верно</div></div><div className="bg-red-100 rounded-2xl p-4 flex-1"><div className="text-3xl font-bold text-red-600">{score.w}</div><div className="text-sm text-red-700">Ошибок</div></div></div>
-        <button onClick={start} className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold mb-3">🔄 Ещё раз</button>
-        <button onClick={() => setMode('menu')} className="w-full py-4 bg-gray-100 rounded-xl font-semibold">← Меню</button>
+  if (mode === 'results') {
+    const pct = Math.round((score.c / qs.length) * 100);
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#0c76e3] via-[#1e40af] to-[#7c3aed] p-4 flex items-center justify-center">
+        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center">
+          <div className="text-7xl mb-4">{pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : pct >= 50 ? '👍' : '💪'}</div>
+          <h1 className="text-3xl font-bold mb-2">{pct >= 90 ? 'Превосходно!' : pct >= 70 ? 'Отлично!' : pct >= 50 ? 'Хорошо!' : 'Попробуйте ещё!'}</h1>
+          <div className="my-8 relative w-40 h-40 mx-auto">
+            <svg className="w-full h-full -rotate-90">
+              <circle cx="80" cy="80" r="70" stroke="#e5e7eb" strokeWidth="12" fill="none" />
+              <circle cx="80" cy="80" r="70" stroke={pct >= 70 ? '#22c55e' : pct >= 50 ? '#eab308' : '#ef4444'} strokeWidth="12" fill="none" strokeDasharray={`${pct * 4.4} 440`} strokeLinecap="round" />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center text-4xl font-bold">{pct}%</div>
+          </div>
+          <div className="flex gap-4 mb-8">
+            <div className="bg-green-100 rounded-2xl p-4 flex-1">
+              <div className="text-3xl font-bold text-green-600">{score.c}</div>
+              <div className="text-sm text-green-700">Верно</div>
+            </div>
+            <div className="bg-red-100 rounded-2xl p-4 flex-1">
+              <div className="text-3xl font-bold text-red-600">{score.w}</div>
+              <div className="text-sm text-red-700">Ошибок</div>
+            </div>
+          </div>
+          <button onClick={start} className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold mb-3 hover:shadow-lg transition">
+            🔄 Ещё раз
+          </button>
+          <button onClick={() => setMode('menu')} className="w-full py-4 bg-gray-100 rounded-xl font-semibold hover:bg-gray-200 transition">
+            ← Меню
+          </button>
+        </div>
       </div>
-    </div>
-  ); }
+    );
+  }
   return null;
 }
 
